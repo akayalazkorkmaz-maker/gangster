@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GANGSTER | Sesin Kurallarını Yeniden Yaz</title>
+
+  <!-- Google Fonts: Faster One & Black Ops One -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Faster+One&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPrimary: '#112E81',
+            brandSecondary: '#4382DF',
+            brandBg: '#4647AE',
+            brandDeep: '#091A4A',
+            brandGold: '#F59E0B',
+          },
+          fontFamily: {
+            heading: ['"Faster One"', 'cursive', 'sans-serif'],
+            body: ['"Black Ops One"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Temel tipografi ve %100 net okunabilirlik ayarları */
+    body {
+      background-color: #4647AE;
+      color: #FFFFFF;
+      font-family: 'Black Ops One', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0.03em;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(67, 130, 223, 0.38) 0%, transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(17, 46, 129, 0.72) 0%, transparent 50%);
+    }
+
+    h1, h2, .font-faster {
+      font-family: 'Faster One', cursive, sans-serif;
+      letter-spacing: 0.06em;
+      line-height: 1.24;
+      text-shadow: 0 4px 14px rgba(9, 26, 74, 0.8);
+    }
+
+    h3, h4 {
+      font-family: 'Black Ops One', system-ui, sans-serif;
+      letter-spacing: 0.035em;
+      line-height: 1.35;
+    }
+
+    /* Özel kaydırma çubuğu */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #091A4A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4382DF;
+      border-radius: 9999px;
+      border: 2px solid #091A4A;
+    }
+
+    /* Yüksek kontrastlı kart yüzeyleri */
+    .gangster-surface {
+      background: linear-gradient(155deg, rgba(17, 46, 129, 0.94) 0%, rgba(9, 26, 74, 0.96) 100%);
+      border: 2px solid rgba(67, 130, 223, 0.65);
+      box-shadow: 0 16px 36px rgba(9, 26, 74, 0.52);
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gangster-surface:hover {
+      transform: translateY(-6px);
+      border-color: #60A5FA;
+      box-shadow: 0 22px 44px rgba(9, 26, 74, 0.75), 0 0 24px rgba(67, 130, 223, 0.4);
+    }
+
+    /* Stüdyo ürün fotoğrafı çerçevesi ve hover yakınlaştırma */
+    .studio-photo-frame {
+      background: radial-gradient(circle at center, #1E3A8A 0%, #091A4A 100%);
+      border: 2px solid rgba(67, 130, 223, 0.55);
+      overflow: hidden;
+    }
+
+    .studio-photo-frame img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gangster-surface:hover .studio-photo-frame img,
+    .studio-photo-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Toast bildirim animasyonu */
+    .toast-enter {
+      animation: slideUpFade 0.3s ease forwards;
+    }
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brandSecondary selection:text-white">
+
+  <!-- Üst Bilgi Şeridi -->
+  <div class="bg-brandDeep border-b-2 border-brandSecondary/60 text-center py-2.5 px-4 text-sm sm:text-base">
+    <span class="inline-flex flex-wrap items-center justify-center gap-2 text-[#F1F5FF]">
+      <span class="px-2.5 py-0.5 rounded-full bg-brandSecondary text-brandDeep text-xs sm:text-sm">ÜCRETSİZ KARGO</span>
+      <span>1.500 ₺ üzeri tüm siparişlerde aynı gün kargo! Sepette <strong class="text-amber-400 underline decoration-2">GANGSTER10</strong> koduyla %10 indirim.</span>
+    </span>
+  </div>
+
+  <!-- SABİT ÜST MENÜ (Üyelik/Giriş Yok - Doğrudan Alışveriş) -->
+  <header class="sticky top-0 z-40 bg-brandPrimary/95 backdrop-blur-md border-b-2 border-brandSecondary shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 sm:h-28 flex items-center justify-between gap-4">
+      
+      <!-- GANGSTER Resmi Marka Logosu -->
+      <a href="#top" class="flex items-center gap-3.5 sm:gap-4 group focus:outline-none">
+        <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)] bg-brandDeep flex-shrink-0 group-hover:scale-105 transition-transform">
+          <img
+            src="Gemini_Generated_Image_8qeqpg8qeqpg8qeq.jpg"
+            alt="GANGSTER MagSafe Audio Gear Resmi Logosu"
+            class="w-full h-full object-cover object-center"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Yedek SVG Rozet -->
+          <div class="hidden w-full h-full flex items-center justify-center bg-brandDeep text-amber-400">
+            <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+              <path d="M12 18L32 8L52 18V36C52 48 32 56 32 56C32 56 12 48 12 36V18Z" stroke="#F59E0B" stroke-width="4"/>
+              <text x="32" y="39" text-anchor="middle" fill="#F59E0B" font-size="24" font-weight="bold">G</text>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="block font-faster text-2xl sm:text-3xl md:text-4xl text-white tracking-wider">GANGSTER</span>
+          <span class="block text-xs sm:text-sm text-sky-200 tracking-widest">MAGSAFE AUDIO GEAR</span>
+        </div>
+      </a>
+
+      <!-- Masaüstü Menü Bağlantıları -->
+      <nav class="hidden md:flex items-center gap-7 text-base lg:text-lg">
+        <a href="#amiral-urun" class="text-white hover:text-amber-400 transition-colors py-2">Efsane Set</a>
+        <a href="#katalog" class="text-white hover:text-amber-400 transition-colors py-2">Koleksiyon</a>
+        <a href="#yorumlar-bolumu" class="text-white hover:text-amber-400 transition-colors py-2">Yorumlar</a>
+        <a href="#teknoloji" class="text-white hover:text-amber-400 transition-colors py-2">MagSafe Gücü</a>
+      </nav>
+
+      <!-- Sepetim Butonu -->
+      <div class="flex items-center gap-3">
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative flex items-center gap-2.5 bg-brandSecondary hover:bg-sky-400 text-brandDeep px-4 sm:px-6 py-3.5 rounded-2xl border-2 border-white shadow-xl transition-all active:scale-95 cursor-pointer"
+          aria-label="Alışveriş Sepetini Aç"
+        >
+          <svg class="w-6 h-6 text-brandDeep" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="text-sm sm:text-base">SEPETİM</span>
+          <span
+            id="cartCountBadge"
+            class="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-full bg-brandDeep text-amber-400 text-xs sm:text-sm border border-amber-400"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-grow">
+
+    <!-- HERO SECTION: Amiral Gemisi Set Vitrini -->
+    <section id="amiral-urun" class="relative py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Marka Sloganı & Başarı Rozeti -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-brandPrimary border-2 border-brandSecondary text-amber-400 text-sm sm:text-base shadow-lg">
+            <span>⚡</span>
+            <span>SESİN KURALLARINI YENİDEN YAZ.</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-400 text-brandDeep text-sm sm:text-base shadow-lg">
+            <span>🔥 1M+ SATIN ALINDI</span>
+          </span>
+        </div>
+
+        <div class="gangster-surface rounded-3xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Sol Kolon: Ürün Hikayesi & Hızlı Satın Alma -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-1 text-amber-400 text-xl sm:text-2xl" aria-label="5 üzerinden 5 yıldız">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="text-white text-sm sm:text-base bg-brandDeep/95 px-3.5 py-1.5 rounded-xl border border-brandSecondary">
+                5.0 YILDIZ • 1M+ Satın Alındı
+              </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl text-white">
+              GANGSTER MagSafe Kafa Üstü Kulaklık &amp; Şarj Standı Seti
+            </h1>
+
+            <p class="text-[#F1F5FF] text-base sm:text-lg leading-relaxed">
+              Manyetik güç, tavizsiz bas ve stüdyo netliği tek gövdede. Kulaklığını masadaki N54 MagSafe manyetik standına bıraktığın an 15W kablosuz şarj başlar. 40mm Neodimyum sürücüler ve -45dB Hibrit ANC ile sokağın gürültüsünü tek tuşla dışarıda bırak.
+            </p>
+
+            <!-- Teknik Özellik Kartları -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div class="bg-brandDeep/95 border border-brandSecondary/70 rounded-2xl p-3.5 text-center">
+                <span class="block text-amber-400 text-lg sm:text-xl">45 SAAT</span>
+                <span class="text-xs sm:text-sm text-sky-200">Kesintisiz Pil</span>
+              </div>
+              <div class="bg-brandDeep/95 border border-brandSecondary/70 rounded-2xl p-3.5 text-center">
+                <span class="block text-amber-400 text-lg sm:text-xl">N52 MAGSAFE</span>
+                <span class="text-xs sm:text-sm text-sky-200">Çelik Tutuş</span>
+              </div>
+              <div class="bg-brandDeep/95 border border-brandSecondary/70 rounded-2xl p-3.5 text-center">
+                <span class="block text-amber-400 text-lg sm:text-xl">15W HIZLI</span>
+                <span class="text-xs sm:text-sm text-sky-200">Stand Şarjı</span>
+              </div>
+              <div class="bg-brandDeep/95 border border-brandSecondary/70 rounded-2xl p-3.5 text-center">
+                <span class="block text-amber-400 text-lg sm:text-xl">40MM</span>
+                <span class="text-xs sm:text-sm text-sky-200">Neodimyum Ses</span>
+              </div>
+            </div>
+
+            <!-- Fiyat & Sepete Ekle / Hemen Sipariş Ver -->
+            <div class="pt-5 border-t-2 border-brandSecondary/40 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <span class="block text-sm text-sky-200 line-through">5.250 ₺</span>
+                <div class="flex items-baseline gap-3">
+                  <span class="font-faster text-4xl sm:text-5xl text-amber-400">4.000 ₺</span>
+                  <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs sm:text-sm">
+                    KDV Dahil • Aynı Gün Kargo
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onclick="addToCart('gangster-hero-set')"
+                  class="px-6 py-4 rounded-2xl bg-brandSecondary hover:bg-sky-400 text-brandDeep text-base sm:text-lg border-2 border-white shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <span>SEPETE EKLE</span>
+                  <span class="text-xl">+</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="buyNowDirect('gangster-hero-set')"
+                  class="px-6 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brandDeep text-base sm:text-lg border-2 border-white shadow-xl transition-all active:scale-95 cursor-pointer"
+                >
+                  HEMEN AL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Kolon: Amiral Set Stüdyo Fotoğrafı -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div
+              onclick="openProductModal('gangster-hero-set')"
+              class="studio-photo-frame relative w-full max-w-md aspect-square rounded-3xl shadow-2xl cursor-pointer group"
+            >
+              <img
+                src="watermarked_img_11130638919085722757.jpg"
+                alt="GANGSTER MagSafe Kafa Üstü Kulaklık ve Şarj Standı Seti Stüdyo Fotoğrafı"
+                class="w-full h-full object-cover object-center"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x600/112E81/F59E0B?text=GANGSTER+SET';"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brandDeep via-brandDeep/80 to-transparent p-5 flex items-center justify-between">
+                <span class="text-xs sm:text-sm text-amber-400">Stüdyo Çekim • 360° Detay</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brandPrimary/95 group-hover:bg-amber-400 text-white group-hover:text-brandDeep text-xs sm:text-sm border border-brandSecondary transition-colors">
+                  İncele &amp; Yorumlar →
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜRÜN KOLEKSİYONU BÖLÜMÜ (4 Stüdyo Fotoğraflı Ürün) -->
+    <section id="katalog" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Başlık & Kategori Filtreleri -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block text-amber-400 text-sm sm:text-base mb-2 tracking-widest">MAGSAFE SES EKİPMANLARI</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl text-white">KOLEKSİYONU KEŞFET</h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+            <div id="categoryFilters" class="flex flex-wrap gap-2.5">
+              <button type="button" data-cat="all" class="cat-btn active px-4 py-3 rounded-xl bg-amber-400 text-brandDeep border-2 border-white text-sm sm:text-base cursor-pointer transition-all">
+                Tümü
+              </button>
+              <button type="button" data-cat="setler" class="cat-btn px-4 py-3 rounded-xl bg-brandPrimary text-white border-2 border-brandSecondary hover:border-white text-sm sm:text-base cursor-pointer transition-all">
+                Setler
+              </button>
+              <button type="button" data-cat="kulakliklar" class="cat-btn px-4 py-3 rounded-xl bg-brandPrimary text-white border-2 border-brandSecondary hover:border-white text-sm sm:text-base cursor-pointer transition-all">
+                Kulaklıklar
+              </button>
+              <button type="button" data-cat="sarj-standlari" class="cat-btn px-4 py-3 rounded-xl bg-brandPrimary text-white border-2 border-brandSecondary hover:border-white text-sm sm:text-base cursor-pointer transition-all">
+                Şarj Standları
+              </button>
+            </div>
+
+            <select
+              id="sortSelect"
+              aria-label="Ürünleri Sırala"
+              class="px-4 py-3 rounded-xl bg-brandDeep text-white border-2 border-brandSecondary focus:outline-none focus:border-amber-400 text-sm sm:text-base cursor-pointer"
+            >
+              <option value="popular">En Çok Satanlar</option>
+              <option value="rating">En Yüksek Puan</option>
+              <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Stüdyo Fotoğraflı Ürün Kartları Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- JavaScript ile dinamik oluşturulur -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GERÇEK KULLANICI YORUMLARI VİTRİNİ -->
+    <section id="yorumlar-bolumu" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="gangster-surface rounded-3xl p-6 sm:p-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b-2 border-brandSecondary/40">
+            <div>
+              <span class="text-amber-400 text-sm sm:text-base">DOĞRULANMIŞ ALICI DENEYİMLERİ</span>
+              <h2 class="text-2xl sm:text-4xl text-white mt-1">KULLANANLAR NE DİYOR?</h2>
+            </div>
+            <div class="flex items-center gap-4 bg-brandDeep px-5 py-3.5 rounded-2xl border border-brandSecondary">
+              <span class="font-faster text-3xl sm:text-4xl text-amber-400">4.9</span>
+              <div>
+                <div class="text-amber-400 text-lg">★★★★★</div>
+                <span class="text-xs sm:text-sm text-sky-200">2.3 Milyon+ Onaylı Teslimat</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="featuredReviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Dinamik öne çıkan yorumlar -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAGSAFE TEKNOLOJİ ÖZELLİKLERİ -->
+    <section id="teknoloji" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="gangster-surface rounded-3xl p-6 sm:p-8">
+          <div class="w-14 h-14 rounded-2xl bg-brandSecondary/20 border-2 border-brandSecondary flex items-center justify-center text-3xl mb-5">
+            🧲
+          </div>
+          <h3 class="text-xl sm:text-2xl text-amber-400 mb-3">N52 MANYETİK HİZALAMA</h3>
+          <p class="text-[#F1F5FF] text-base">
+            Güçlendirilmiş N52 mıknatıs halkası sayesinde kulaklığını standa yaklaştırdığın an milimetrik kilitlenir, şarj kesintisi yaşanmaz.
+          </p>
+        </div>
+
+        <div class="gangster-surface rounded-3xl p-6 sm:p-8">
+          <div class="w-14 h-14 rounded-2xl bg-brandSecondary/20 border-2 border-brandSecondary flex items-center justify-center text-3xl mb-5">
+            🔊
+          </div>
+          <h3 class="text-xl sm:text-2xl text-amber-400 mb-3">40MM NEODİMYUM SÜRÜCÜ</h3>
+          <p class="text-[#F1F5FF] text-base">
+            Derin bas frekanslarını bozulmadan verirken vokalleri ve enstrüman ayrıntılarını stüdyo berraklığında sunan akustik mimari.
+          </p>
+        </div>
+
+        <div class="gangster-surface rounded-3xl p-6 sm:p-8">
+          <div class="w-14 h-14 rounded-2xl bg-brandSecondary/20 border-2 border-brandSecondary flex items-center justify-center text-3xl mb-5">
+            ⚡
+          </div>
+          <h3 class="text-xl sm:text-2xl text-amber-400 mb-3">15W KABLOSUZ HIZLI ŞARJ</h3>
+          <p class="text-[#F1F5FF] text-base">
+            Kablo arama derdine son; yalnızca 10 dakikalık stand temasıyla 6 saate kadar kesintisiz müzik dinleme süresi elde et.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Resmi GANGSTER Logosu ile) -->
+  <footer class="bg-brandDeep border-t-2 border-brandSecondary mt-12 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-400 shadow-lg flex-shrink-0 bg-brandPrimary">
+          <img
+            src="Gemini_Generated_Image_8qeqpg8qeqpg8qeq.jpg"
+            alt="GANGSTER Resmi Logosu"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-full h-full flex items-center justify-center text-amber-400 font-faster text-2xl">G</div>
+        </div>
+        <div>
+          <span class="block font-faster text-2xl sm:text-3xl text-white">GANGSTER</span>
+          <span class="text-sm text-sky-200">Sesin Kurallarını Yeniden Yaz.</span>
+        </div>
+      </div>
+
+      <div class="text-sm sm:text-base text-[#F1F5FF] space-y-1.5">
+        <p>📍 Teknoloji Bulvarı No: 42, Levent / İstanbul</p>
+        <p>📞 Müşteri Destek: 0850 309 42 42</p>
+        <p>🚚 16:00'ya kadar verilen siparişler aynı gün kargoda.</p>
+      </div>
+
+      <div class="md:text-right space-y-2.5">
+        <span class="inline-block px-4 py-2 rounded-xl bg-brandPrimary border border-brandSecondary text-amber-400 text-sm">
+          Üyeliksiz Hızlı Sipariş • Kapıda Ödeme &amp; Kart
+        </span>
+        <p class="text-xs sm:text-sm text-sky-300">© 2026 GANGSTER MagSafe Audio Gear. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ÜRÜN DETAY & CANLI YORUM EKLEME MODALI -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-brandPrimary border-2 border-brandSecondary rounded-3xl shadow-2xl overflow-hidden my-8">
+      <div class="flex items-center justify-between px-6 py-4 bg-brandDeep border-b-2 border-brandSecondary">
+        <span class="font-faster text-xl sm:text-2xl text-amber-400">ÜRÜN İNCELEME &amp; YORUMLAR</span>
+        <button
+          type="button"
+          onclick="closeProductModal()"
+          class="w-11 h-11 rounded-xl bg-brandPrimary hover:bg-rose-600 text-white border border-brandSecondary flex items-center justify-center text-xl cursor-pointer transition-colors"
+          aria-label="Pencereyi Kapat"
+        >✕</button>
+      </div>
+
+      <div id="productModalBody" class="p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-8">
+        <!-- Dinamik içerik buraya yüklenir -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SAĞDAN AÇILIR ALIŞVERİŞ SEPETİ (SLIDE-OVER CART DRAWER) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-brandPrimary border-l-2 border-brandSecondary shadow-2xl flex flex-col z-10">
+      
+      <div class="px-6 py-5 bg-brandDeep border-b-2 border-brandSecondary flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🛒</span>
+          <h2 class="text-2xl text-white">SEPETİM</h2>
+        </div>
+        <button
+          type="button"
+          id="closeCartBtn"
+          class="w-10 h-10 rounded-xl bg-brandPrimary hover:bg-rose-600 text-white border border-brandSecondary flex items-center justify-center text-xl cursor-pointer"
+          aria-label="Sepeti Kapat"
+        >✕</button>
+      </div>
+
+      <!-- Ücretsiz Kargo Göstergesi -->
+      <div id="freeShippingBar" class="px-6 py-3 bg-brandDeep/80 border-b border-brandSecondary/50 text-sm"></div>
+
+      <!-- Sepet Ürün Listesi -->
+      <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-6 space-y-4"></div>
+
+      <!-- Kupon & Ödeme Özeti -->
+      <div class="p-6 bg-brandDeep border-t-2 border-brandSecondary space-y-4">
+        <div class="flex gap-2">
+          <input
+            id="couponInput"
+            type="text"
+            placeholder="Kupon kodu (GANGSTER10)"
+            class="flex-grow px-4 py-2.5 rounded-xl bg-brandPrimary text-white placeholder-sky-300 border border-brandSecondary focus:outline-none focus:border-amber-400 text-sm"
+          />
+          <button
+            type="button"
+            onclick="applyCoupon()"
+            class="px-4 py-2.5 rounded-xl bg-brandSecondary hover:bg-sky-400 text-brandDeep text-sm cursor-pointer transition-colors"
+          >UYGULA</button>
+        </div>
+        <p id="couponMessage" class="text-xs text-emerald-300 hidden"></p>
+
+        <div class="space-y-1.5 text-sm sm:text-base">
+          <div class="flex justify-between text-sky-200">
+            <span>Ara Toplam:</span>
+            <span id="cartSubtotal">0 ₺</span>
+          </div>
+          <div id="discountRow" class="flex justify-between text-emerald-300 hidden">
+            <span>Kupon İndirimi (%10):</span>
+            <span id="cartDiscount">-0 ₺</span>
+          </div>
+          <div class="flex justify-between text-sky-200">
+            <span>Kargo:</span>
+            <span id="cartShipping">Ücretsiz</span>
+          </div>
+          <div class="flex justify-between text-xl sm:text-2xl text-amber-400 pt-2 border-t border-brandSecondary/40">
+            <span>GENEL TOPLAM:</span>
+            <span id="cartTotal" class="font-faster">0 ₺</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="openCheckoutBtn"
+          onclick="openCheckoutModal()"
+          class="w-full py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brandDeep text-lg border-2 border-white shadow-xl transition-all active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          HIZLI SİPARİŞ TAMAMLA →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 1 ADIMDA ÜYELİKSİZ SİPARİŞ FORMU MODALI -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-xl bg-brandPrimary border-2 border-brandSecondary rounded-3xl shadow-2xl overflow-hidden my-8">
+      <div class="px-6 py-4 bg-brandDeep border-b-2 border-brandSecondary flex items-center justify-between">
+        <span class="font-faster text-xl sm:text-2xl text-amber-400">HIZLI SİPARİŞ TAMAMLA</span>
+        <button
+          type="button"
+          onclick="closeCheckoutModal()"
+          class="w-10 h-10 rounded-xl bg-brandPrimary hover:bg-rose-600 text-white border border-brandSecondary flex items-center justify-center text-xl cursor-pointer"
+        >✕</button>
+      </div>
+
+      <div id="checkoutBody" class="p-6 sm:p-8">
+        <form id="guestCheckoutForm" onsubmit="submitGuestOrder(event)" class="space-y-4">
+          <p class="text-sm text-[#F1F5FF] bg-brandDeep/90 p-3.5 rounded-xl border border-brandSecondary/60">
+            Üyelik veya şifre gerekmez. Teslimat bilgilerinizi doldurun, siparişinizi anında hazırlayalım.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-sky-100 mb-1">Ad Soyad *</label>
+              <input type="text" required placeholder="Örn: Emre Kaya" class="w-full px-4 py-3 rounded-xl bg-brandDeep text-white border border-brandSecondary focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-sm text-sky-100 mb-1">Telefon *</label>
+              <input type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-brandDeep text-white border border-brandSecondary focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-sky-100 mb-1">Teslimat Adresi *</label>
+            <textarea rows="3" required placeholder="İl, ilçe, mahalle, sokak ve bina/daire numarası..." class="w-full px-4 py-3 rounded-xl bg-brandDeep text-white border border-brandSecondary focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm text-sky-100 mb-2">Ödeme Yöntemi</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brandDeep border-2 border-amber-400 cursor-pointer">
+                <input type="radio" name="payment" value="card" checked class="accent-amber-400 w-4 h-4" />
+                <span class="text-sm">Kredi / Banka Kartı</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-brandDeep border border-brandSecondary cursor-pointer">
+                <input type="radio" name="payment" value="door" class="accent-amber-400 w-4 h-4" />
+                <span class="text-sm">Kapıda Ödeme</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between border-t border-brandSecondary/40">
+            <div>
+              <span class="block text-xs text-sky-200">Toplam Tutar</span>
+              <span id="checkoutModalTotal" class="font-faster text-2xl sm:text-3xl text-amber-400">0 ₺</span>
+            </div>
+            <button
+              type="submit"
+              class="px-7 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brandDeep text-base sm:text-lg border-2 border-white shadow-xl cursor-pointer transition-all active:scale-95"
+            >
+              SİPARİŞİ ONAYLA ✓
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BİLDİRİM ALANI -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ÜRÜN VERİ TABANI (4 Detaylı Stüdyo Fotoğraflı Ürün & Doğal Yorumlar)
+    // =========================================================================
+    const products = [
+      {
+        id: 'gangster-hero-set',
+        name: 'GANGSTER MagSafe Kafa Üstü Kulaklık & Şarj Standı Seti',
+        category: 'setler',
+        price: 4000,
+        oldPrice: 5250,
+        rating: 5.0,
+        salesText: '1M+ Satın Alındı',
+        salesNumeric: 1050000,
+        badge: '1M+ SATIŞ • EFSANE SET',
+        image: 'watermarked_img_11130638919085722757.jpg',
+        shortDesc: 'N52 MagSafe mıknatıs dizilimli masaüstü standına bıraktığın an 15W kablosuz şarj olan, 40mm Neodimyum sürücülü amiral gemisi set.',
+        specs: [
+          '40mm Neodimyum Dinamik Sürücüler ile Derin Bas & Stüdyo Netliği',
+          'N52 MagSafe Mıknatıs Dizilimi & 15W Hızlı Kablosuz Şarj Standı Dahil',
+          '-45dB Hibrit Aktif Gürültü Engelleme (ANC) + Şeffaf Ortam Modu',
+          '45 Saat Kesintisiz Pil Ömrü (10 Dk Stand Şarjı ile 6 Saat Kullanım)'
+        ],
+        reviews: [
+          {
+            author: 'Emre K.',
+            date: '2 gün önce',
+            rating: 5,
+            comment: 'Kargosu ertesi gün elime ulaştı, mıknatısı bayağı sağlam tutuyor masada hiç kaymıyor. 4.000 liraya hem kulaklık hem stand olması çok iyi, basları da gümbür gümbür.'
+          },
+          {
+            author: 'Selin Y.',
+            date: '1 hafta önce',
+            rating: 5,
+            comment: 'Şarj standı masada çok şık duruyor, kulaklığı bırakınca direkt şarj alıyor kablo arama derdim bitti. Metroda gürültü engellemesini açınca dışarıdan hiçbir ses gelmiyor.'
+          },
+          {
+            author: 'Burak T.',
+            date: '2 hafta önce',
+            rating: 5,
+            comment: 'Kulağı hiç ağrıtmıyor süngerleri pamuk gibi. Bilgisayarda oyun oynarken de telefonda müzik dinlerken de gecikme sıfır, verdiğim parayı sonuna kadar hak etti.'
+          }
+        ]
+      },
+      {
+        id: 'gangster-apex-anc',
+        name: 'GANGSTER Apex ANC Kafa Üstü Kulaklık',
+        category: 'kulakliklar',
+        price: 2850,
+        oldPrice: 3490,
+        rating: 4.9,
+        salesText: '420B+ Satın Alındı',
+        salesNumeric: 420000,
+        badge: '420B+ SATIŞ • PRO ANC',
+        image: 'watermarked_img_8784556148605248434.jpg',
+        shortDesc: 'Hafızalı protein deri yastıklar, 40mm Neodimyum sürücüler ve MagSafe şarj halkası entegreli hafif alüminyum gövdeli kafa üstü kulaklık.',
+        specs: [
+          '40mm Özel Ayarlı Neodimyum Sürücüler',
+          'Yan Kapsülde Entegre MagSafe Manyetik Şarj Halkası',
+          '45 Saat Pil Ömrü ve Çift Cihaz Bluetooth 5.4 Bağlantısı',
+          'Katlanabilir Taşıma Çantası ve Örgülü Aux Kablosu Kutuda'
+        ],
+        reviews: [
+          {
+            author: 'Melis A.',
+            date: '4 gün önce',
+            rating: 5,
+            comment: 'Gözlük takan biri olarak söylüyorum, saatlerce başımda kalmasına rağmen kulak kemiklerimi hiç sıkıştırmadı. Ses dengesi çok temiz.'
+          },
+          {
+            author: 'Kaan D.',
+            date: '1 hafta önce',
+            rating: 5,
+            comment: 'Mevcut MagSafe şarj cihazıma direkt yapışıp şarj oluyor, malzeme kalitesi elinize aldığınız an kendini belli ediyor.'
+          }
+        ]
+      },
+      {
+        id: 'gangster-dual-coil-stand',
+        name: 'GANGSTER Dual-Coil MagSafe Şarj Standı',
+        category: 'sarj-standlari',
+        price: 1450,
+        oldPrice: 1890,
+        rating: 4.8,
+        salesText: '650B+ Satın Alındı',
+        salesNumeric: 650000,
+        badge: '650B+ SATIŞ • 15W HIZLI ŞARJ',
+        image: 'watermarked_img_4148428942067679053.jpg',
+        shortDesc: 'N52 MagSafe mıknatıs dizilimi ve ağırlaştırılmış çelik tabanı sayesinde tek elle cihaz ayırmaya imkan veren 15W hızlı masaüstü şarj standı.',
+        specs: [
+          '15W Hızlı Kablosuz Şarj Çıkışı (Kulaklık & Telefon Uyumlu)',
+          'N52 Sınıfı 18 Adet Güçlendirilmiş Neodimyum Mıknatıs Dizilimi',
+          'Kaymaz Silikon Altlıklı Ağırlaştırılmış Metal Taban',
+          'Akıllı Isı Kontrolü ve Gece Modu Durum LED’i'
+        ],
+        reviews: [
+          {
+            author: 'Oğuzhan M.',
+            date: '3 gün önce',
+            rating: 5,
+            comment: 'Tabanı bayağı ağır yapmışlar, kulaklığı ya da telefonu çekerken stand havaya kalkmıyor. Masadaki tüm kablo kalabalığını topladı.'
+          },
+          {
+            author: 'Deniz S.',
+            date: '2 hafta önce',
+            rating: 5,
+            comment: 'Isınma yapmıyor ve gece uyurken ışığı göz almıyor, tam kararında şık bir duruşu var.'
+          }
+        ]
+      },
+      {
+        id: 'gangster-mag-pod-pro',
+        name: 'GANGSTER Mag-Pod Pro Kulak İçi & Manyetik Kutu',
+        category: 'kulakliklar',
+        price: 2190,
+        oldPrice: 2750,
+        rating: 4.9,
+        salesText: '310B+ Satın Alındı',
+        salesNumeric: 310000,
+        badge: '310B+ SATIŞ • CEPTE GÜÇ',
+        image: 'watermarked_img_1899665890008141017.jpg',
+        shortDesc: 'MagSafe şarj kutusuyla telefon arkasına veya standlara anında tutunan, 6 mikrofonlu rüzgar kesici teknolojili kablosuz kulak içi kulaklık.',
+        specs: [
+          'MagSafe Uyumlu N52 Manyetik Kablosuz Şarj Kutusu',
+          '6 Mikrofonlu Gürültü Filtreli Net Telefon Görüşmesi',
+          'IPX5 Tere ve Yağmura Dayanıklı Ergonomik Tasarım',
+          'Kutu ile Toplam 38 Saat Kullanım Süresi'
+        ],
+        reviews: [
+          {
+            author: 'Arda V.',
+            date: '5 gün önce',
+            rating: 5,
+            comment: 'Kutusunun arkası mıknatıslı olduğu için telefonun arkasına bile tutturabiliyorum. Koşarken kulaktan zerre düşmüyor.'
+          },
+          {
+            author: 'Zeynep Ö.',
+            date: '1 hafta önce',
+            rating: 5,
+            comment: 'Rüzgarlı havada dışarıda konuşurken karşı taraf sesimin çok net geldiğini söyledi. Şarjı da haftada bir dolduruyorum yetiyor.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. UYGULAMA DURUMU
+    // =========================================================================
+    let cart = [];
+    let currentCategory = 'all';
+    let currentSort = 'popular';
+    let discountApplied = false;
+    let modalQuantity = 1;
+
+    function formatTL(amount) {
+      return amount.toLocaleString('tr-TR') + ' ₺';
+    }
+
+    // =========================================================================
+    // 3. ÜRÜN KARTLARI VE YORUMLARI RENDER ETME
+    // =========================================================================
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      let filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
+
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else {
+        filtered.sort((a, b) => b.salesNumeric - a.salesNumeric);
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="gangster-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <!-- Üst Rozet ve Satış Sayısı -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1.5 rounded-xl bg-brandDeep border border-brandSecondary text-amber-400 text-xs sm:text-sm">
+                ${product.badge}
+              </span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-brandSecondary/25 text-white text-xs sm:text-sm">
+                ${product.salesText}
+              </span>
+            </div>
+
+            <!-- Stüdyo Ürün Fotoğrafı & Hızlı İncele Butonu -->
+            <div
+              onclick="openProductModal('${product.id}')"
+              class="studio-photo-frame relative aspect-[4/3] rounded-2xl mb-5 cursor-pointer group"
+            >
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                class="w-full h-full object-cover object-center"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x450/112E81/F59E0B?text=GANGSTER';"
+              />
+              <button
+                type="button"
+                class="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-brandDeep/90 group-hover:bg-amber-400 text-white group-hover:text-brandDeep border border-brandSecondary text-xs sm:text-sm transition-colors shadow-lg"
+              >
+                Hızlı İncele 🔍
+              </button>
+            </div>
+
+            <!-- Yıldız & Yorum Sayısı -->
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-1.5 text-amber-400 text-lg">
+                <span>★★★★★</span>
+                <span class="text-white text-base">${product.rating.toFixed(1)}</span>
+              </div>
+              <button
+                type="button"
+                onclick="openProductModal('${product.id}')"
+                class="text-sm text-sky-200 hover:text-amber-400 underline cursor-pointer"
+              >
+                (${product.reviews.length} Değerlendirme)
+              </button>
+            </div>
+
+            <!-- Ürün Adı & Kısa Açıklama -->
+            <h3
+              onclick="openProductModal('${product.id}')"
+              class="text-xl sm:text-2xl text-white hover:text-amber-400 cursor-pointer transition-colors mb-2.5"
+            >
+              ${product.name}
+            </h3>
+            <p class="text-[#F1F5FF] text-base mb-6">
+              ${product.shortDesc}
+            </p>
+          </div>
+
+          <!-- Alt Fiyat ve Aksiyon Butonları -->
+          <div class="pt-4 border-t border-brandSecondary/45 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="block text-sm text-sky-200 line-through">${formatTL(product.oldPrice)}</span>
+              <span class="font-faster text-3xl text-amber-400">${formatTL(product.price)}</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="openProductModal('${product.id}')"
+                class="px-4 py-3.5 rounded-xl bg-brandDeep hover:bg-brandSecondary text-white hover:text-brandDeep border border-brandSecondary text-sm sm:text-base cursor-pointer transition-colors"
+              >
+                İncele &amp; Yorumlar
+              </button>
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-brandDeep border-2 border-white text-sm sm:text-base shadow-lg cursor-pointer transition-transform active:scale-95"
+              >
+                Sepete Ekle +
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderFeaturedReviews() {
+      const container = document.getElementById('featuredReviewsGrid');
+      const spotlight = [
+        products[0].reviews[0],
+        products[0].reviews[1],
+        products[1].reviews[0]
+      ];
+
+      container.innerHTML = spotlight.map(rev => `
+        <div class="bg-brandDeep/95 border border-brandSecondary/70 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-amber-400 text-lg">★★★★★</span>
+              <span class="text-xs text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg border border-emerald-400/40">✓ Doğrulanmış Alıcı</span>
+            </div>
+            <p class="text-[#F1F5FF] text-base leading-relaxed">"${rev.comment}"</p>
+          </div>
+          <div class="pt-3 border-t border-brandSecondary/35 flex items-center justify-between text-sm">
+            <span class="text-amber-400">${rev.author}</span>
+            <span class="text-sky-200">${rev.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. ÜRÜN DETAY MODALI VE CANLI YORUM EKLEME
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      modalQuantity = 1;
+
+      const modalBody = document.getElementById('productModalBody');
+      modalBody.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+          <div class="md:col-span-5 studio-photo-frame aspect-square rounded-2xl shadow-xl">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              class="w-full h-full object-cover object-center"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x600/112E81/F59E0B?text=GANGSTER';"
+            />
+          </div>
+          <div class="md:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3.5 py-1 rounded-xl bg-amber-400 text-brandDeep text-xs sm:text-sm">${product.salesText}</span>
+              <span class="text-amber-400 text-lg">★★★★★ ${product.rating.toFixed(1)}</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl text-white">${product.name}</h3>
+            <p class="text-[#F1F5FF] text-base">${product.shortDesc}</p>
+            
+            <ul class="space-y-2 bg-brandDeep/95 p-4 rounded-2xl border border-brandSecondary/60 text-sm sm:text-base text-[#F1F5FF]">
+              ${product.specs.map(s => `<li class="flex items-start gap-2.5"><span class="text-amber-400">⚡</span><span>${s}</span></li>`).join('')}
+            </ul>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-3">
+              <div>
+                <span class="block text-sm text-sky-200 line-through">${formatTL(product.oldPrice)}</span>
+                <span class="font-faster text-3xl sm:text-4xl text-amber-400">${formatTL(product.price)}</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="flex items-center bg-brandDeep border border-brandSecondary rounded-xl overflow-hidden">
+                  <button type="button" onclick="updateModalQty(-1)" class="px-3.5 py-3 text-white hover:bg-brandSecondary hover:text-brandDeep cursor-pointer">-</button>
+                  <span id="modalQtyDisplay" class="px-4 py-3 text-amber-400">1</span>
+                  <button type="button" onclick="updateModalQty(1)" class="px-3.5 py-3 text-white hover:bg-brandSecondary hover:text-brandDeep cursor-pointer">+</button>
+                </div>
+                <button
+                  type="button"
+                  onclick="addToCartWithQty('${product.id}', modalQuantity); closeProductModal();"
+                  class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brandDeep text-base border-2 border-white shadow-lg cursor-pointer"
+                >
+                  SEPETE EKLE +
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kullanıcı Yorumları & Yeni Yorum Ekleme -->
+        <div class="pt-6 border-t-2 border-brandSecondary/50 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <h4 class="text-xl sm:text-2xl text-amber-400">MÜŞTERİ YORUMLARI (${product.reviews.length})</h4>
+            <div class="space-y-3">
+              ${product.reviews.map(r => `
+                <div class="bg-brandDeep p-4 rounded-2xl border border-brandSecondary/60 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-amber-400 text-base">${r.author} <span class="text-sky-200 text-xs">• ${r.date}</span></span>
+                    <span class="text-amber-400">${'★'.repeat(r.rating)}</span>
+                  </div>
+                  <p class="text-[#F1F5FF] text-base">${r.comment}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-brandDeep p-5 rounded-2xl border border-brandSecondary space-y-3 h-fit">
+            <h4 class="text-lg sm:text-xl text-white">YORUMUNU PAYLAŞ</h4>
+            <form onsubmit="submitNewReview(event, '${product.id}')" class="space-y-3">
+              <div>
+                <label class="block text-xs sm:text-sm text-sky-200 mb-1">Adınız</label>
+                <input id="revAuthor" type="text" required placeholder="Örn: Caner K." class="w-full px-3.5 py-2.5 rounded-xl bg-brandPrimary text-white border border-brandSecondary text-sm focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-xs sm:text-sm text-sky-200 mb-1">Puanınız</label>
+                <select id="revRating" class="w-full px-3.5 py-2.5 rounded-xl bg-brandPrimary text-amber-400 border border-brandSecondary text-sm focus:outline-none">
+                  <option value="5">★★★★★ (5 Yıldız - Kusursuz)</option>
+                  <option value="4">★★★★☆ (4 Yıldız - Çok İyi)</option>
+                  <option value="3">★★★☆☆ (3 Yıldız - İdare Eder)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs sm:text-sm text-sky-200 mb-1">Yorumunuz</label>
+                <textarea id="revComment" rows="3" required placeholder="Deneyiminizi diğer kullanıcılarla paylaşın..." class="w-full px-3.5 py-2.5 rounded-xl bg-brandPrimary text-white border border-brandSecondary text-sm focus:outline-none focus:border-amber-400"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-brandSecondary hover:bg-sky-400 text-brandDeep text-sm sm:text-base cursor-pointer transition-colors">
+                YORUMU YAYINLA
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateModalQty(delta) {
+      modalQuantity = Math.max(1, modalQuantity + delta);
+      const el = document.getElementById('modalQtyDisplay');
+      if (el) el.textContent = modalQuantity;
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitNewReview(event, productId) {
+      event.preventDefault();
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const author = document.getElementById('revAuthor').value.trim();
+      const rating = parseInt(document.getElementById('revRating').value, 10);
+      const comment = document.getElementById('revComment').value.trim();
+
+      product.reviews.unshift({
+        author,
+        date: 'Az önce',
+        rating,
+        comment
+      });
+
+      showToast('Değerlendirmeniz yayınlandı!');
+      renderProducts();
+      renderFeaturedReviews();
+      openProductModal(productId);
+    }
+
+    // =========================================================================
+    // 5. SEPET YÖNETİMİ VE 1 ADIMDA HIZLI SİPARİŞ
+    // =========================================================================
+    function addToCart(productId) {
+      addToCartWithQty(productId, 1);
+    }
+
+    function addToCartWithQty(productId, qty) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ ...product, qty });
+      }
+
+      updateCartUI();
+      showToast(`"${product.name}" sepete eklendi!`);
+    }
+
+    function buyNowDirect(productId) {
+      addToCart(productId);
+      openCartDrawer();
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMessage');
+      if (code === 'GANGSTER10') {
+        discountApplied = true;
+        msg.textContent = '✓ GANGSTER10 kodu uygulandı! %10 indirim aktif.';
+        msg.classList.remove('hidden', 'text-rose-300');
+        msg.classList.add('text-emerald-300');
+        updateCartUI();
+      } else {
+        msg.textContent = 'Geçersiz kupon kodu. Deneyin: GANGSTER10';
+        msg.classList.remove('hidden', 'text-emerald-300');
+        msg.classList.add('text-rose-300');
+      }
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalItems;
+
+      const container = document.getElementById('cartItemsContainer');
+      const freeBar = document.getElementById('freeShippingBar');
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const freeThreshold = 1500;
+      if (subtotal === 0) {
+        freeBar.innerHTML = `<span class="text-sky-200">1.500 ₺ ve üzeri siparişlerde kargo ücretsiz!</span>`;
+      } else if (subtotal >= freeThreshold) {
+        freeBar.innerHTML = `<span class="text-emerald-300">🎉 Siparişiniz ÜCRETSİZ KARGO hakkı kazandı!</span>`;
+      } else {
+        const remaining = freeThreshold - subtotal;
+        freeBar.innerHTML = `<span class="text-amber-300">Ücretsiz kargo için <strong>${formatTL(remaining)}</strong> daha ekleyin.</span>`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <span class="text-5xl block">🎧</span>
+            <p class="text-lg text-white">Sepetiniz şu an boş.</p>
+            <p class="text-sm text-sky-200">Koleksiyondan ürün ekleyerek alışverişe başlayın.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="bg-brandDeep border border-brandSecondary/70 rounded-2xl p-3.5 flex items-center gap-3.5">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-16 h-16 rounded-xl object-cover border border-brandSecondary flex-shrink-0"
+              onerror="this.onerror=null; this.src='https://placehold.co/100x100/112E81/F59E0B?text=G';"
+            />
+            <div class="flex-grow min-w-0">
+              <h4 class="text-sm text-white truncate">${item.name}</h4>
+              <span class="text-amber-400 text-sm">${formatTL(item.price)}</span>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-brandPrimary hover:bg-brandSecondary text-white border border-brandSecondary cursor-pointer">-</button>
+                <span class="w-6 text-center text-white text-sm">${item.qty}</span>
+                <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-brandPrimary hover:bg-brandSecondary text-white border border-brandSecondary cursor-pointer">+</button>
+                <button type="button" onclick="removeFromCart('${item.id}')" class="ml-auto text-xs text-rose-300 hover:text-rose-200 underline cursor-pointer">Kaldır</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const discount = discountApplied ? Math.round(subtotal * 0.10) : 0;
+      const shipping = subtotal > 0 && subtotal < freeThreshold ? 79 : 0;
+      const grandTotal = Math.max(0, subtotal - discount + shipping);
+
+      document.getElementById('cartSubtotal').textContent = formatTL(subtotal);
+      document.getElementById('cartShipping').textContent = shipping === 0 ? 'Ücretsiz' : formatTL(shipping);
+      document.getElementById('cartTotal').textContent = formatTL(grandTotal);
+      document.getElementById('checkoutModalTotal').textContent = formatTL(grandTotal);
+
+      const discountRow = document.getElementById('discountRow');
+      if (discountApplied && subtotal > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('cartDiscount').textContent = '-' + formatTL(discount);
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      document.getElementById('openCheckoutBtn').disabled = cart.length === 0;
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      closeCartDrawer();
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitGuestOrder(event) {
+      event.preventDefault();
+      const orderNo = 'GNG-' + Math.floor(100000 + Math.random() * 900000);
+      const body = document.getElementById('checkoutBody');
+      body.innerHTML = `
+        <div class="text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 text-3xl flex items-center justify-center mx-auto">
+            ✓
+          </div>
+          <h3 class="text-2xl sm:text-3xl text-amber-400">SİPARİŞİNİZ ONAYLANDI!</h3>
+          <p class="text-white text-base">
+            Sipariş Takip No: <strong class="text-amber-400">${orderNo}</strong>
+          </p>
+          <p class="text-[#F1F5FF] text-sm sm:text-base">
+            Paketiniz GANGSTER sevkiyat ekibi tarafından hazırlanmaya başlandı. Kargo bilgilendirmesi telefonunuza SMS olarak iletilecektir.
+          </p>
+          <button
+            type="button"
+            onclick="location.reload()"
+            class="mt-4 px-8 py-3.5 rounded-2xl bg-brandSecondary hover:bg-sky-400 text-brandDeep text-base cursor-pointer"
+          >
+            ALIŞVERİŞE DEVAM ET
+          </button>
+        </div>
+      `;
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter bg-brandDeep border-2 border-amber-400 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm sm:text-base flex items-center gap-2.5';
+      toast.innerHTML = `<span class="text-amber-400">⚡</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    // =========================================================================
+    // 6. OLAY DİNLEYİCİLERİ
+    // =========================================================================
+    document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCartDrawer);
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('bg-amber-400', 'text-brandDeep', 'border-white');
+          b.classList.add('bg-brandPrimary', 'text-white', 'border-brandSecondary');
+        });
+        btn.classList.remove('bg-brandPrimary', 'text-white', 'border-brandSecondary');
+        btn.classList.add('bg-amber-400', 'text-brandDeep', 'border-white');
+        currentCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      renderFeaturedReviews();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
